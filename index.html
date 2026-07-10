@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周末会面 · 深圳</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600;700;900&display=swap');
+
+    :root { --ink:#15251d; --paper:#f5f0e6; --tomato:#e94c35; --lime:#cde65a; --blue:#a9d5e3; --muted:#766f63; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'Noto Serif SC', Georgia, serif; }
+    button { font:inherit; cursor:pointer; }
+    .grain { position:fixed; inset:0; pointer-events:none; opacity:.22; z-index:10; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"); }
+    .wrap { max-width:1220px; margin:auto; padding:20px 34px 48px; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:10px 0 24px; border-bottom:2px solid var(--ink); }
+    .brand { display:flex; align-items:baseline; gap:12px; }.brand b{font-size:31px;letter-spacing:-2px}.brand span{font-family:'DM Mono';font-size:10px;letter-spacing:1px}
+    .city { border:1.5px solid var(--ink); border-radius:99px; padding:8px 13px; background:transparent; font-family:'DM Mono'; font-size:12px; }
+    .masthead { display:grid; grid-template-columns:1fr 210px; gap:20px; padding:44px 0 30px; border-bottom:2px solid var(--ink); }
+    h1 { margin:0; font-size:clamp(42px,7vw,88px); line-height:.94; letter-spacing:-5px; font-weight:900; }.script{font-family:'Ma Shan Zheng';font-size:1.12em;font-weight:400;color:var(--tomato);letter-spacing:0}
+    .intro { align-self:end; font-size:15px; line-height:1.8; margin:0; }.issue { background:var(--lime); border-radius:50%; width:144px; height:144px; padding:34px 18px; text-align:center; transform:rotate(11deg); font-family:'DM Mono'; font-size:11px; line-height:1.5; }
+    .toolbar { display:flex; justify-content:space-between; gap:18px; align-items:center; padding:19px 0; border-bottom:1.5px solid var(--ink); }.toolbar p{margin:0;font-family:'DM Mono';font-size:11px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:none;border:1px solid var(--ink);border-radius:99px;padding:7px 12px;font-size:12px}.filter.active,.filter:hover{background:var(--ink);color:var(--paper)}
+    main { display:grid; grid-template-columns:1.5fr .85fr; gap:32px; padding-top:30px; }.section-label{font-family:'DM Mono';font-size:11px;letter-spacing:.7px;display:flex;justify-content:space-between;margin-bottom:13px}.people{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{position:relative;min-height:300px;padding:19px;background:#fffdf8;border:1.5px solid var(--ink);overflow:hidden;transition:transform .2s,box-shadow .2s}.card:hover{transform:translate(-4px,-5px);box-shadow:6px 7px 0 var(--ink)}.card:nth-child(2){background:var(--blue)}.card:nth-child(3){background:#f4b985}.card:nth-child(4){background:var(--lime)}
+    .avatar{width:66px;height:66px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:27px;margin-bottom:36px}.card:nth-child(2) .avatar{background:var(--tomato)}.card:nth-child(3) .avatar{background:#6e4f3a}.card:nth-child(4) .avatar{background:#30716d}.tag{font-family:'DM Mono';font-size:10px;padding:5px 7px;border:1px solid var(--ink);border-radius:3px;position:absolute;right:14px;top:14px}.name{font-size:28px;font-weight:900;letter-spacing:-1px;margin:0}.meta{font-family:'DM Mono';font-size:10px;margin:4px 0 14px}.prompt{font-size:14px;line-height:1.65;margin:0 0 17px}.actions{display:flex;justify-content:space-between;align-items:center}.like{border:1.5px solid var(--ink);border-radius:50%;width:38px;height:38px;background:transparent;font-size:17px}.like:hover{background:var(--tomato);color:white}.skip{background:none;border:0;text-decoration:underline;font-family:'DM Mono';font-size:10px}
+    aside { border-left:1.5px solid var(--ink); padding-left:28px; }.note{background:var(--tomato);color:#fff6e9;padding:22px;margin-bottom:23px;transform:rotate(1.4deg)}.note h2{margin:0 0 10px;font-size:25px;letter-spacing:-1px}.note p{margin:0;line-height:1.7;font-size:13px}.guide{border-top:1.5px solid var(--ink);padding-top:17px}.guide h3{font-size:16px;margin:0 0 10px}.guide ul{padding-left:19px;margin:0;font-size:13px;line-height:1.9}.meet{margin-top:26px;border:1.5px solid var(--ink);padding:18px;background:#fffdf8}.meet b{font-size:17px}.meet p{font-size:12px;line-height:1.7;margin:8px 0 14px}.meet button{background:var(--ink);color:var(--paper);border:0;padding:10px 13px;width:100%;font-size:12px}
+    .toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,150px);background:var(--ink);color:var(--paper);padding:12px 18px;font-family:'DM Mono';font-size:12px;z-index:20;transition:transform .25s}.toast.show{transform:translate(-50%,0)}.modal{position:fixed;inset:0;background:rgba(21,37,29,.45);display:none;z-index:30;place-items:center;padding:20px}.modal.open{display:grid}.modal-card{max-width:410px;background:var(--paper);border:2px solid var(--ink);padding:27px;box-shadow:9px 9px 0 var(--lime)}.modal-card h2{margin:0 0 11px;font-size:30px}.modal-card p{line-height:1.75;font-size:14px}.modal-card button{background:var(--tomato);color:white;border:0;padding:10px 15px}
+    @media(max-width:760px){.wrap{padding:16px}.masthead{grid-template-columns:1fr}.issue{display:none}main{grid-template-columns:1fr}.people{grid-template-columns:1fr}aside{border-left:0;border-top:1.5px solid var(--ink);padding:25px 0 0}.toolbar{align-items:flex-start;flex-direction:column}h1{letter-spacing:-3px}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="wrap">
+    <header><div class="brand"><b>周末会面</b><span>WEEKEND / 01</span></div><button class="city">⌖ 深圳 · 同城探索</button></header>
+    <section class="masthead"><div><h1>从一句<br>“<span class="script">一起去吗</span>”<br>开始。</h1></div><div class="issue">本期主题<br><b>下班后</b><br>去见新的人<br>不是刷掉新的人</div><p class="intro">不以外表定胜负，也不把真实住址放进资料。聊一件想做的事，在公共场所见一面，让同城相遇有一点松弛，也有边界。</p></section>
+    <nav class="toolbar"><p>深圳 · 4 位此刻在线的活动搭子</p><div class="filters"><button class="filter active">全部</button><button class="filter">散步</button><button class="filter">美食</button><button class="filter">展览</button><button class="filter">运动</button></div></nav>
+    <main>
+      <section><div class="section-label"><span>今日会面提案</span><span>SELECT A VIBE</span></div><div class="people" id="people">
+        <article class="card" data-tags="展览 美食"><span class="tag">展览 / 美食</span><div class="avatar">林</div><h2 class="name">林澄 · 28</h2><p class="meta">南山 · 2.4 km 内 · 她 / her</p><p class="prompt">“在华侨城逛完展，想找一家可以慢慢吃甜品的店。”</p><div class="actions"><button class="skip">先路过</button><button class="like" aria-label="喜欢林澄">♥</button></div></article>
+        <article class="card" data-tags="运动 散步"><span class="tag">骑行 / 散步</span><div class="avatar">周</div><h2 class="name">周野 · 30</h2><p class="meta">福田 · 3.1 km 内 · 他 / him</p><p class="prompt">“周六日落前绕深圳湾一圈，最后在海边喝冰美式。”</p><div class="actions"><button class="skip">先路过</button><button class="like" aria-label="喜欢周野">♥</button></div></article>
+        <article class="card" data-tags="美食"><span class="tag">吃饭 / 聊天</span><div class="avatar">麦</div><h2 class="name">麦琪 · 27</h2><p class="meta">罗湖 · 4.0 km 内 · TA / they</p><p class="prompt">“我在做一张深圳深夜小店地图，想听你的私藏。”</p><div class="actions"><button class="skip">先路过</button><button class="like" aria-label="喜欢麦琪">♥</button></div></article>
+        <article class="card" data-tags="散步 展览"><span class="tag">书店 / 散步</span><div class="avatar">陈</div><h2 class="name">陈屿 · 29</h2><p class="meta">盐田 · 5.2 km 内 · 他 / him</p><p class="prompt">“愿意和第一次见面的人，交换一首最近循环的歌吗？”</p><div class="actions"><button class="skip">先路过</button><button class="like" aria-label="喜欢陈屿">♥</button></div></article>
+      </div></section>
+      <aside><div class="note"><h2>把安全写在前面。</h2><p>第一次见面，选白天或人多的公共场所；告诉朋友行程；不舒服时随时离开，不必解释。</p></div><div class="guide"><h3>好开场，不靠套路</h3><ul><li>问对方的活动计划，而非住哪里。</li><li>用共同兴趣打开话题。</li><li>明确同意，再交换联系方式。</li></ul></div><div class="meet"><b>想先试试？</b><p>创建一张只展示兴趣与大致活动范围的会面卡，不公开精确位置。</p><button id="openModal">创建我的会面卡 →</button></div></aside>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-card"><h2>先从兴趣开始</h2><p>这是一个前端原型：真实产品还应有年龄验证、举报与拉黑、内容审核、隐私控制，以及后端的安全匹配机制。</p><button id="closeModal">知道了</button></div></div>
+  <script>
+    const toast = document.querySelector('#toast');
+    const showToast = text => { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); };
+    document.querySelectorAll('.like').forEach(button => button.addEventListener('click', () => { button.textContent='✓'; button.style.background='#e94c35'; button.style.color='white'; showToast('已送出会面邀请 · 等待对方回应'); }));
+    document.querySelectorAll('.skip').forEach(button => button.addEventListener('click', () => { button.closest('.card').style.opacity='.28'; showToast('已标记为先路过'); }));
+    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => { document.querySelector('.filter.active').classList.remove('active'); button.classList.add('active'); const tag=button.textContent.trim(); document.querySelectorAll('.card').forEach(card => card.style.display = tag==='全部'||card.dataset.tags.includes(tag) ? '' : 'none'); }));
+    const modal=document.querySelector('#modal'); document.querySelector('#openModal').onclick=()=>modal.classList.add('open'); document.querySelector('#closeModal').onclick=()=>modal.classList.remove('open'); modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+  </script>
+</body>
+</html>
